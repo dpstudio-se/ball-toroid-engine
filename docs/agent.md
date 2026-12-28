@@ -17,6 +17,7 @@ Technical reference for the 100 kW Ball-Toroid engine (Rev. v1.2.3-OHW).
 p_0 = \frac{3F}{2\pi a b}
 \]
 Conformity \( k_c = R_{\rm track}/r_{\rm ball} \).  
+**Locked starting value: \( k_c = 1.04 \)** (to be confirmed by FEM).  
 Lower \( k_c \) and AMB unloading reduce peak pressure. [B2] until FEM lock.
 
 ### Magnetic Pressure
@@ -93,9 +94,10 @@ The Gen4 self-organizing loop is the practical implementation of a dissipative s
 ## Status Tags
 - [B1] Needs definition or calculation lock
 - [B2] Model hypothesis pending verification
-- Verified: geometry, gear ratio, basic kinematics, CHI_1766 definition, S threshold, 8 Hz / m=hf/c² lock
+- Verified: geometry, gear ratio, basic kinematics, CHI_1766 definition, S threshold, 8 Hz / m=hf/c² lock, k_c starting value 1.04
 
 ## Next Steps
-1. Lock track conformity \( k_c \) and run Hertz FEM
-2. Measure \( P_{\rm in,total} \) on cold bench
+1. Run Hertz FEM with locked k_c = 1.04 (see docs/FEM_Hertz_Checklist.md)
+2. Measure \( P_{\rm in,total} \) on cold bench (see docs/Cold_Bench_Protocol.md)
 3. Add cooling and AMB-driver lines to BOM
+4. Extend verify_bench_csv.py to output S = Ψ · Ω
