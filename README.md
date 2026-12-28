@@ -1,107 +1,135 @@
 # 100 kW Ball-Toroid Engine
 
-Open-hardware toroidal engine with spherical pistons, magnetic bridge, planetary gear, and vacuum mantle.  
-**Rev. v1.2.3-OHW** | CERN-OHL-S v2 / MIT / CC-BY-SA 4.0
+[![License: CERN-OHL-S-2.0](https://img.shields.io/badge/License-CERN--OHL--S%202.0-blue.svg)](https://cern.ch/ohs)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![CI](https://github.com/dpstudio-se/ball-toroid-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/dpstudio-se/ball-toroid-engine/actions/workflows/ci.yml)
 
-**Status:** Concept + cold-rig control. No load-tested hardware yet.
+**Open-hardware toroidal engine with spherical silicon-nitride pistons, active magnetic bearing (AMB) bridge, 21/13 planetary gear stage, and vacuum mantle.**
+
+**Revision:** v1.2.3-OHW  
+**Status:** Concept + cold-rig control logic. No load-tested hardware exists. All performance numbers are model-based until bench data is available.
+
+> **Safety & Disclaimer**  
+> This is an experimental open-hardware concept. High rotational speeds (≈93 m/s), vacuum systems, high contact stresses, and magnetic bearings present significant mechanical, thermal, and electrical hazards.  
+> Do not attempt to build or operate any physical prototype without appropriate engineering review, FEA validation, safety interlocks, and compliance with local regulations. The authors and contributors accept no liability for injury, damage, or loss arising from use of this design.
+
+## Overview
+
+The Ball-Toroid engine uses eight 60 mm Si₃N₄ spheres circulating in a closed toroidal track (R = 198 mm) at 45° phasing. Expansion work is transferred through an AMB (non-contact) bridge into a central cold zone, then extracted via a 21/13 spur gear stage. A 0.50–0.55 bar vacuum mantle reduces windage.
 
 ```
-        8 x O60 mm Si3N4
+        8 × Ø60 mm Si₃N₄
        +--------------------+
        |   o o o o o o o o   |   Torus track  R = 0.198 m
        |      +------+     |
        |      | 21/13|     |   Planetary gear
        |      +------+     |
-       |   AMB  0.40-0.60 mm   |
+       |   AMB  0.40–0.60 mm   |
        +--------------------+
-          Vacuum 0.50-0.55 bar
+          Vacuum 0.50–0.55 bar
 ```
 
-## Status
+## Key Specifications (v1.2.3)
+
+| Parameter | Value | Status |
+|-----------|-------|--------|
+| Spherical pistons | 8 × Ø60 mm Si₃N₄, Grade G5 | Locked |
+| Mean torus radius | R = 198.0 mm | Locked |
+| Angular spacing | 45.0° | Locked |
+| Input speed | 4500 rpm | Design |
+| Tangential velocity | ≈ 93.3 m/s | Calculated |
+| Centrifugal acceleration | ≈ 44 km/s² | Calculated |
+| Gear ratio | 21/13 ≈ 1.615 | Locked |
+| Output speed | ≈ 2786 rpm | Calculated |
+| Output torque @ 100 kW | ≈ 343 Nm | Calculated |
+| AMB air gap | 0.40–0.60 mm (hard trip < 0.30 mm) | Spec |
+| Vacuum mantle | 0.50–0.55 bar abs. | Spec |
+| Target shaft power | 100 kW | Target |
+| Internal transfer efficiency | ≈ 96.2 % (model) | Model |
+| System efficiency target | 86–87 % | [B2] — requires measured P_in,total |
+
+Full physics, formulas, and verification criteria are in [`docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md`](docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md) and [`docs/agent.md`](docs/agent.md).
+
+## Maturity & Verification Status
 
 | Layer | State | Notes |
 |-------|-------|-------|
-| Geometry & kinematics | Verified | 8 x 45 deg, 21/13, 2786 rpm |
+| Geometry & kinematics | Verified | 8 × 45°, 21/13, 2786 rpm |
 | Control logic | Implemented | v1.2.3 hysteresis + hard trip |
 | CHI_1766 definition | Locked | See docs/agent.md |
-| S threshold | Locked | S >= 0.72 |
-| Hertz contact | [B2] | Needs FEM lock of k_c |
+| S threshold | Locked | S ≥ 0.72 |
+| Hertz contact | [B2] | Needs FEM lock of conformity k_c |
 | Total efficiency | [B2] | Requires measured P_in,total |
 | AMB dynamics | [B2] | Linear model pending validation |
 
-## Key Specifications
+**[B1]** = definition or calculation lock needed  
+**[B2]** = model hypothesis pending experimental verification
 
-- 8 x 60 mm Si3N4 spherical pistons, 45 deg spacing
-- Torus radius R = 0.198 m
-- Ball speed 4500 rpm -> v ~ 93.3 m/s, a_c ~ 44 km/s2
-- Gear 21/13 ~ 1.615 (rational pair) -> output ~ 2786 rpm, ~ 343 Nm @ 100 kW
-- Vacuum mantle 0.50-0.55 bar
-- AMB air gap 0.40-0.60 mm (hard trip < 0.30 mm)
-
-## Visual Reference
-
-![Magnetic field and contact zones](docs/media/cutaway-field.jpg)
-![Vacuum and AMB zones](docs/media/cutaway-zones.jpg)
-![Hertzian contact](docs/media/hertz-contact.jpg)
-![Vacuum mantle + AMB](docs/media/vacuum-amb.jpg)
-![Planetary gear](docs/media/fibonacci-gear.jpg)
-
-## Functional Zones
-
-**Torus** — Closed track. Expansion drives eight balanced balls. Perfect static balance at equal mass and 45 deg phasing.
-
-**AMB Bridge** — Non-contact power transfer. Linear model F = k_x x + k_i i. Cold zone separated from hot torus. [B2]
-
-**Vacuum Mantle** — 0.50-0.55 bar absolute. Continuum/transition regime (not high vacuum). Demand-controlled pump with 200 rpm hysteresis.
-
-**Planetary Gear** — 21/13 ratio (rational pair). Profile shift required on 13T to avoid undercut.
-
-## Control (v1.2.3)
+## Documentation Structure
 
 ```
-RPM_ON  = 3000
-RPM_OFF = 2800
+docs/
+├── agent.md                          # Locked formulas, CHI_1766, thresholds
+├── Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md
+├── Ball_Toroid_Physics_Summary.md
+├── Ball_Toroid_Prototype_Specification.md
+├── blueprint.md
+├── Media_Description.md
+firmware/                              # Cold-rig control (Arduino/ESP32 compatible)
+tools/
+└── verify_bench_csv.py                # Bench log verification (hysteresis, hard-trip, energy)
+skills/mechanical-ideas/               # Concept capture & references
+.github/workflows/ci.yml               # Continuous integration
 ```
 
-- 3-point median + EMA (alpha = 0.2)
-- Hard trip on raw gap_raw_mm < 0.30 mm
-- Fault mask (6 bits): GAP_LOW, I_PEAK_HIGH, T_COIL_HIGH, P_MANTEL_HI, VIB_HIGH, CHI_1766
-- CHI_1766: vib_rms_g / vib_threshold over 3-cycle window, alarm >= 1.0
-- CSV logging every cycle
+## Getting Started / Verification
 
-## Verification
+The repository currently contains control logic, verification tooling, and complete physics specifications. No production CAD or FEM files are included yet.
 
 ```bash
-python tools/verify_bench_csv.py sim_log_v123.csv
-python tools/verify_bench_csv.py bank_run_01.csv > report.txt
+# Syntax and basic check
+python -m py_compile tools/verify_bench_csv.py
+
+# Verify a bench CSV log (requires appropriate columns)
+python tools/verify_bench_csv.py your_log.csv
 ```
 
-Checks hysteresis, hard-trip on raw gap, fault bitmask, and trapezoidal energy integration. Requires `gap_raw_mm` and `P_in_total_kW` for full checks.
+CI automatically runs syntax checks and basic validation on every push/PR to `main`.
 
 ## Bill of Materials (prototype, indicative)
 
 | Item | Qty | Notes |
 |------|-----|-------|
-| Si3N4 ball O60 mm | 8 | Grade 5 or better |
+| Si₃N₄ ball Ø60 mm | 8 | Grade 5 or better |
 | Toroidal track segments | 1 set | Conformity k_c to be locked |
-| Planetary gear set 21/13 | 1 | Profile shift on 13T |
-| AMB coil set | 1 | 0.40-0.60 mm gap |
+| Planetary gear set 21/13 | 1 | Profile shift required on 13T |
+| AMB coil set | 1 | 0.40–0.60 mm gap |
 | AMB power amplifier | 1 | [B2] |
 | Cooling hardware | 1 | [B2] |
-| Vacuum pump | 1 | 0.25-0.45 kW, demand-controlled |
+| Vacuum pump | 1 | 0.25–0.45 kW, demand-controlled |
 | Pressure transducer | 2 | Mantle + relief |
 | Shaft torque transducer | 1 | For P_shaft metering |
 | External power meter | 1 | For P_in,total |
 | Cold-rig controller | 1 | ESP32 / Arduino compatible |
-| Touchdown bearings | 2 | 0.25 mm clearance |
+| Touchdown bearings | 2 | 0.25 mm radial clearance |
 
-## 3 -> 6 -> 9 -> 12 Evaluation
+## Control Summary (v1.2.3)
+
+- Hysteresis: `RPM_ON = 3000`, `RPM_OFF = 2800`
+- Filtering: 3-point median + EMA (α = 0.2)
+- Hard trip: raw gap < 0.30 mm (independent of filter)
+- Fault mask (6 bits): GAP_LOW, I_PEAK_HIGH, T_COIL_HIGH, P_MANTEL_HI, VIB_HIGH, CHI_1766
+- CHI_1766: vib_rms_g / vib_threshold over 3-cycle window, alarm ≥ 1.0
+- CSV logging every cycle
+
+## Evaluation Framework (3 → 6 → 9 → 12)
 
 | Stage | Action | Criterion |
 |-------|--------|-----------|
-| 3 Observe | Raw CSV + telemetry | Data quality >= 95 % |
-| 6 Measure | Psi, Omega, S = Psi * Omega | S >= 0.72 |
-| 9 Test | H0 vs H1 vs baseline | p < 0.05, CI_low > 0.50 |
+| 3 Observe | Raw CSV + telemetry | Data quality ≥ 95 % |
+| 6 Measure | Ψ, Ω, S = Ψ · Ω | S ≥ 0.72 |
+| 9 Test | H₀ vs H₁ vs baseline | p < 0.05, CI_low > 0.50 |
 | 12 Feedback | Update limits or park in B_n | No silent deletion |
 
 ## Power Chain (model)
@@ -111,25 +139,51 @@ Checks hysteresis, hard-trip on raw gap, fault bitmask, and trapezoidal energy i
 | Torus | 104.0 kW | Model |
 | AMB Bridge | 102.5 kW | Model |
 | Output Shaft | 100.0 kW | Target |
-| Auxiliaries | 2-3 kW | Estimate (pump + cooling + AMB drive) |
+| Auxiliaries | 2–3 kW | Estimate |
 
-Internal transfer ≈ 96.2 %. Total system efficiency target 86-87 % requires measured P_in,total ≈ 115 kW. Currently [B2].
+## Licensing
 
-## Files
+This project is released under a multi-license open-hardware model:
 
-- `docs/agent.md` — Formulas, CHI_1766 definition, locked thresholds
-- `docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md` — Full physics specification
-- `docs/Ball_Toroid_Physics_Summary.md` — Summary
-- `tools/verify_bench_csv.py` — Bench log verification
-- `firmware/` — Cold-rig control
-- `skills/mechanical-ideas/` — Concept capture
+- **Hardware design & documentation**: CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S-2.0)
+- **Software / firmware / tools**: MIT License
+- **Documentation & media**: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 
-## Next Gate
+See the individual files for exact license headers. When redistributing or modifying, preserve all license notices and provide attribution.
 
-1. Lock track conformity k_c and run Hertz FEM
+## Contributing
+
+Contributions are welcome. Please:
+
+1. Open an issue describing the change.
+2. Fork the repository and create a feature branch.
+3. Ensure any new code passes the CI checks.
+4. Update relevant documentation and the B_n risk log if applicable.
+5. Submit a pull request with a clear description.
+
+All contributions must remain compatible with the existing licenses.
+
+## Citation / Attribution
+
+If you use this design or documentation in research or derivative work, please cite:
+
+```
+100 kW Ball-Toroid Engine (v1.2.3-OHW), dpstudio-se / dpstudi0, 2026.
+https://github.com/dpstudio-se/ball-toroid-engine
+```
+
+## Next Gates
+
+1. Lock track conformity k_c and run Hertz + structural FEM
 2. Measure P_in,total on cold bench
-3. Update B_n log with any remaining [B2] items
+3. Update B_n log and close remaining [B2] items
+4. Publish production-intent CAD under CERN-OHL-S
+
+## Maintainers
+
+- Primary: [dpstudio-se](https://github.com/dpstudio-se)
+- Upstream: [dpstudi0](https://github.com/dpstudi0)
 
 ---
 
-Visualizations are generative concept aids. They do not replace CAD, FEM, or bench measurement.
+*Visualizations previously referenced are generative concept aids only. They do not replace CAD, FEM, or bench measurement.*
