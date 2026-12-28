@@ -80,6 +80,16 @@ or discrete over n cycles: \( \phi_n = 2\pi n / 8 \).
 
 This binds the analog 8 Hz carrier to the energy-density scaling of light via the m = hf/c² term. Used as phase lock in Torus feedback and optional non-linear time modulation. Not a classical rest mass.
 
+### Dissipative Structures (Prigogine framework)
+Ball-Toroid operates as an open, far-from-equilibrium system that maintains ordered structure (geometry, phasing, gap control, CHI_1766) by continuous energy flow and entropy export.
+
+- Open system: continuous power throughput (torus → AMB bridge → gear → shaft) plus vacuum and cooling export heat.
+- Far from equilibrium: high-speed circulation, AMB active control, vacuum mantle.
+- Feedback: 3→6→9→12 cycle and S = Ψ · Ω ≥ 0.72 act as the amplification mechanism for fluctuations (measurements, [B2] closures).
+- 8 Hz carrier functions as a slow driving parameter that can modulate faster mechanical frequencies, analogous to a control parameter crossing a bifurcation.
+
+The Gen4 self-organizing loop is the practical implementation of a dissipative structure: order is sustained only while energy flows and the measured feedback criteria are met. When the flow or the scoring stops, the adaptive structure collapses toward the fixed Gen1 baseline.
+
 ## Status Tags
 - [B1] Needs definition or calculation lock
 - [B2] Model hypothesis pending verification
