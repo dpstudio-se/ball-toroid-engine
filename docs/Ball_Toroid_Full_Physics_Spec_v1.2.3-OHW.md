@@ -54,6 +54,24 @@ P_{\text{in,total}} = P_{\text{shaft}} + P_{\text{aux}} + \sum P_{\text{loss},i}
 Hard-trip på rågap oberoende av filter.  
 \(\chi_{1766}\): definieras som normaliserad vibrations-/strain-metrik (exakt definition måste låsas i kod).
 
+### A8. 8 Hz-synkning och m = hf / c²
+Referenspuls: 8,00 Hz (exakt 125 ms-cykel).
+
+\[
+m = \frac{h f}{c^2}
+\]
+
+- f = 8,00 Hz → m₈ = 5,898 × 10⁻⁵⁰ kg
+- f = 7,83 Hz → m = 5,773 × 10⁻⁵⁰ kg
+- ω₈ = 50,2655 rad/s
+
+Fasreferens:
+\[
+\phi_8(t) = 50{,}2655 \, t
+\]
+
+Används som låst bärvåg och tidsvågsreferens. Inte en klassisk vilomassa.
+
 ---
 
 ## (b) Härledningar & numeriska tabeller
@@ -69,6 +87,8 @@ Hard-trip på rågap oberoende av filter.
 | AMB-gap | 0,40–0,60 mm | Spec |
 | Hard trip | < 0,30 mm | Spec |
 | Vakuum | 0,50–0,55 bar | Spec |
+| m (8 Hz) | 5,898 × 10⁻⁵⁰ kg | Låst |
+| ω₈ | 50,2655 rad/s | Låst |
 
 **Hertz-känslighet (kvalitativ):**  
 \(p_0\) sjunker när \(k_c\) närmar sig 1 och när AMB avlastar radiell last. Exakta tabeller kräver materialdata (E, ν) och lastfall.
@@ -140,4 +160,4 @@ Oberoende av EMA.
 ---
 
 **Sammanfattning**  
-Specifikationen är nu strukturerad med tydlig separation mellan beräknade värden, modellhypoteser och ej verifierade mål. Nästa kritiska steg är CAD/FEM-låsning av Hertz-konformitet och definition av \(\chi_{1766}\) så att verifieringsskriptet blir fullständigt beräkningsbart.
+Specifikationen är nu strukturerad med tydlig separation mellan beräknade värden, modellhypoteser och ej verifierade mål. 8 Hz-synkningen och m = hf/c² är låsta. Nästa kritiska steg är CAD/FEM-låsning av Hertz-konformitet och definition av \(\chi_{1766}\) så att verifieringsskriptet blir fullständigt beräkningsbart.
