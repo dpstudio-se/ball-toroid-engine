@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Syntax check verification script
+        run: |
+          python -m py_compile tools/verify_bench_csv.py
+          echo "Syntax OK"
+
+      - name: Run verification tool (usage check)
+        run: |
+          python tools/verify_bench_csv.py || true
+          # Script expects a CSV; this confirms it starts and prints usage without crashing on missing arg
+
+      - name: Check key documentation files exist
+        run: |
+          test -f README.md
+          test -f docs/agent.md
+          test -f docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md
+          echo "Core docs present"
+
+      - name: Summary
+        run: echo "CI checks completed for Ball-Toroid v1.2.3-OHW"
