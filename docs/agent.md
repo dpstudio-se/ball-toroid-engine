@@ -59,10 +59,31 @@ Alarm when \( \chi_{1766} \ge 1.0 \). Implemented in verify_bench_csv.py and fir
 ### 3→6→9→12 Threshold (locked)
 S = Ψ · Ω ≥ 0.72 (Ψ ≥ 0.80, Ω ≥ 0.90). Previous 0.90 reference is retired.
 
+### 8 Hz Synchronization & m = hf / c² (locked)
+Reference pulse: 8.00 Hz (exactly 125 ms cycle). Schumann-adjacent reference 7.83 Hz also noted.
+
+\[
+m = \frac{h f}{c^2}
+\]
+
+- \( h = 6.62607015 \times 10^{-34} \) J·s
+- \( c = 2.99792458 \times 10^{8} \) m/s
+- For f = 8.00 Hz: \( m_8 = 5.898 \times 10^{-50} \) kg
+- For f = 7.83 Hz: \( m_{7.83} = 5.773 \times 10^{-50} \) kg
+- Angular frequency: \( \omega_8 = 50.2655 \) rad/s
+
+Time-wave phase reference for light or control signals:
+\[
+\phi_8(t) = \omega_8 t = 50.2655 \, t
+\]
+or discrete over n cycles: \( \phi_n = 2\pi n / 8 \).
+
+This binds the analog 8 Hz carrier to the energy-density scaling of light via the m = hf/c² term. Used as phase lock in Torus feedback and optional non-linear time modulation. Not a classical rest mass.
+
 ## Status Tags
 - [B1] Needs definition or calculation lock
 - [B2] Model hypothesis pending verification
-- Verified: geometry, gear ratio, basic kinematics, CHI_1766 definition, S threshold
+- Verified: geometry, gear ratio, basic kinematics, CHI_1766 definition, S threshold, 8 Hz / m=hf/c² lock
 
 ## Next Steps
 1. Lock track conformity \( k_c \) and run Hertz FEM
