@@ -1,0 +1,8 @@
+{
+  "skill": "self-organizing-cycle",
+  "test_cases": [
+    {"name": "score_current_state", "input": "Score the current Ball-Toroid as gen1 using S = Psi * Omega", "assertions": ["reports generation", "computes or references S threshold", "lists open B2 items"]},
+    {"name": "advance_to_gen4", "input": "What is required to move from gen3 to gen4 self-organizing design?", "assertions": ["lists Stage 12 criteria", "mentions physics/material feedback", "references agent.md thresholds"]},
+    {"name": "apply_cycle", "input": "Apply the 3-6-9-12 cycle to a new AMB gap measurement", "assertions": ["follows Observe-Measure-Test-Feedback", "outputs next action"]}
+  ]
+}
