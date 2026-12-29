@@ -44,6 +44,15 @@ This prompt is the remote control interface for the project.
 - **Open hardware** with formal verification sensors (Lean 4 + Isabelle/HOL).
 - Locked geometry that can be independently calculated and later measured.
 
+## Core Philosophy
+
+The Ball-Toroid is intended as a **competitive, future-proof, high-quality** power core with **few parts and minimal electronics** in the fundamental design. It forms its own ecosystem that can span domains (combustion, hybrid, electric) without requiring a complete redesign of the mechanical chain.
+
+- Few moving parts in the power path (spheres, AMB, one gear stage).
+- Electronics limited to control and magnetic bearings — not embedded in the primary energy conversion.
+- Same mechanical ecosystem whether the input is combustion expansion or electric drive.
+- Designed to remain relevant across fuel and energy transitions.
+
 ## Applications & Bridge Role
 
 The Ball-Toroid is not intended to replace every existing power source. Its strongest position is as a **bridge** between fossil fuels and electric systems, using infrastructure that already exists.
