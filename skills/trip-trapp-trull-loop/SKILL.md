@@ -60,6 +60,8 @@ If either fails to check, the change is automatically Copper.
 ### Stage 12 – Feedback
 Accept only changes that raise or hold S and pass both logical sensors. Update model. Return to Stage 3 with reduced noise.
 
+**Self-limitation**: The loop only continues while S is held or raised. If S falls, adaptation collapses toward Gen1.
+
 **Landauer connection**: Erasing a bit (Copper item) costs entropy. Stage 12 exports that entropy so dS ≤ 0 can be maintained inside the Torus.
 
 Repeat until noise is gone and the remaining actions are the clear solution.
