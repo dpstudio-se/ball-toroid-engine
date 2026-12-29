@@ -28,6 +28,18 @@ theorem s_threshold_holds:
 definition m8 :: "real ⇒ real ⇒ real" where
   "m8 h c = h * 8 / (c * c)"
 
+(* Secondary 7.83 Hz mass scaling *)
+definition m783 :: "real ⇒ real ⇒ real" where
+  "m783 h c = h * 7.83 / (c * c)"
+
+(* Locked ratio: 8 / 7.83 ≈ 1.0217 *)
+definition freqRatio :: real where
+  "freqRatio = 8 / 7.83"
+
+theorem freq_ratio_positive:
+  shows "freqRatio > 0"
+  unfolding freqRatio_def by auto
+
 definition generation :: nat where
   "generation = 4"
 
