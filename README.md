@@ -9,7 +9,7 @@
 
 ---
 
-**[Overview](#overview) · [Applications & Bridge Role](#applications--bridge-role) · [Specifications](#key-specifications-v123) · [Physics Tests](#physics-verification-tests) · [Variants](#model-variants) · [Visualizations](#concept-visualizations) · [Gen4 Loop](#gen4-self-organizing-loop) · [Documentation](#documentation-structure) · [AI Prompt](#remote-ai-prompt) · [Status](#maturity--verification-status)**
+**[Overview](#overview) · [Applications & Bridge Role](#applications--bridge-role) · [Specifications](#key-specifications-v123) · [Physics Tests](#physics-verification-tests) · [Performance Comparisons](#performance-comparisons) · [Variants](#model-variants) · [Visualizations](#concept-visualizations) · [Gen4 Loop](#gen4-self-organizing-loop) · [Documentation](#documentation-structure) · [AI Prompt](#remote-ai-prompt) · [Status](#maturity--verification-status)**
 
 ---
 
@@ -182,6 +182,40 @@ Full physics, formulas, and verification criteria are in [`docs/Ball_Toroid_Full
 Five reproducible classical-mechanics calculations that confirm the published kinematic and force numbers are consistent with standard physics. They use only the locked geometric parameters and publicly available formulas.
 
 → [Physics_Verification_Tests.md](docs/Physics_Verification_Tests.md)
+
+## Performance Comparisons
+
+Model-based comparisons against conventional power sources. All Ball-Toroid numbers are calculated from locked anchors or simple mechanical models and remain [B2] until measured on hardware.
+
+### Efficiency (fuel → output shaft)
+
+| Configuration | Approximate efficiency | Notes |
+|---------------|------------------------|-------|
+| Ball-Toroid internal chain | ≈ 96 % | Torus → AMB → gear |
+| Ball-Toroid + diesel | ≈ 40 % | Assumes diesel thermal ≈ 42 % × 96 % |
+| Conventional diesel + gearbox | ≈ 38 % | Typical |
+| Ball-Toroid + gasoline | ≈ 31 % | Assumes Otto ≈ 32 % × 96 % |
+| Conventional gasoline + gearbox | ≈ 29 % | Typical |
+| Electric motor | ≈ 93 % | Direct |
+
+### Weight (≈100 kW class)
+
+| Machine | Approximate mass |
+|---------|------------------|
+| Ball-Toroid (estimate) | ≈ 90–130 kg |
+| Electric motor | 100–180 kg |
+| Gasoline engine | 150–250 kg |
+| Diesel engine | 200–350 kg |
+
+### Power-to-weight (indicative)
+
+| Type | kW/kg |
+|------|-------|
+| Ball-Toroid (estimate) | ≈ 0.8–1.1 |
+| Light aircraft piston | 0.6–1.2 |
+| Turboprop | 2.5–4.5 |
+
+These figures illustrate the mechanical advantage of the short internal chain and the potential mass reduction from eliminating a conventional block, crankshaft and long driveline. Real values require hardware measurement.
 
 ## Gen4 Self-Organizing Loop
 
