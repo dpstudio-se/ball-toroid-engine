@@ -10,6 +10,9 @@
 **Revision:** v1.2.3-OHW  
 **Status:** Concept + cold-rig control logic. No load-tested hardware exists. All performance numbers are model-based until bench data is available.
 
+> **This is not fantasy.**  
+> Every number in this repository is either a locked geometric parameter, a calculated kinematic value, or explicitly tagged as a model hypothesis pending measurement ([B2]). The project uses a self-limiting feedback loop (Gen4) that only accepts changes which can be measured or formally verified. Claims that cannot be tested against the locked anchors are deferred.
+
 > **Safety & Disclaimer**  
 > This is an experimental open-hardware concept. High rotational speeds (≈93 m/s), vacuum systems, high contact stresses, and magnetic bearings present significant mechanical, thermal, and electrical hazards.  
 > Do not attempt to build or operate any physical prototype without appropriate engineering review, FEA validation, safety interlocks, and compliance with local regulations. The authors and contributors accept no liability for injury, damage, or loss arising from use of this design.
@@ -51,6 +54,17 @@ The Ball-Toroid engine uses eight 60 mm Si₃N₄ spheres circulating in a close
 
 Full physics, formulas, and verification criteria are in [`docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md`](docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md) and [`docs/agent.md`](docs/agent.md).
 
+## Gen4 Self-Organizing Loop
+
+All development is governed by the automatic trip-trapp-trull loop defined in `skills/trip-trapp-trull-loop/SKILL.md`.
+
+- Changes are sorted by physics impact (Gold / Silver / Copper).
+- Only changes that hold or raise S ≥ 0.72 and pass formal verification (Lean 4 + Isabelle/HOL) are accepted.
+- The loop is self-limiting: if S falls, adaptation collapses toward the locked Gen1 baseline.
+- Primary frequency anchor: 8.00 Hz. Secondary: 7.83 Hz.
+
+This prevents ungrounded claims from entering the design.
+
 ## Maturity & Verification Status
 
 | Layer | State | Notes |
@@ -79,7 +93,8 @@ docs/
 firmware/                              # Cold-rig control (Arduino/ESP32 compatible)
 tools/
 └── verify_bench_csv.py                # Bench log verification (hysteresis, hard-trip, energy)
-skills/mechanical-ideas/               # Concept capture & references
+skills/trip-trapp-trull-loop/          # Gen4 self-organizing loop
+formal/                                # Lean 4 and Isabelle/HOL sensors
 .github/workflows/ci.yml               # Continuous integration
 ```
 
@@ -161,7 +176,7 @@ Contributions are welcome. Please:
 4. Update relevant documentation and the B_n risk log if applicable.
 5. Submit a pull request with a clear description.
 
-All contributions must remain compatible with the existing licenses.
+All contributions must remain compatible with the existing licenses and must pass the Gen4 loop criteria.
 
 ## Citation / Attribution
 
@@ -186,4 +201,4 @@ https://github.com/dpstudio-se/ball-toroid-engine
 
 ---
 
-*Visualizations previously referenced are generative concept aids only. They do not replace CAD, FEM, or bench measurement.*
+*Visualizations are generative concept aids only. They do not replace CAD, FEM, or bench measurement.*
