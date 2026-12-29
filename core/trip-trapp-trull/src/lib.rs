@@ -29,6 +29,14 @@ impl Default for LockedAnchors {
     }
 }
 
+/// Physics impact classification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Impact {
+    Gold,   // Directly affects locked anchors or S
+    Silver, // Affects transferable components
+    Copper, // Documentation / tooling only
+}
+
 /// A proposed change that must pass the S-threshold.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Proposal {
@@ -36,14 +44,22 @@ pub struct Proposal {
     pub description: String,
     pub delta_s: f64,
     pub is_b2: bool,
+    pub impact: Impact,
 }
 
 /// Result of evaluating a proposal.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum Decision {
-    Accept { new_s: f64 },
-    Reject { reason: String },
-    ParkB2,
+    Accept { new_s: f64, impact: Impact },
+    Reject { reason: String, impact: Impact },
+    ParkB2 { impact: Impact },
+}
+
+/// Record of a decision for history.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct HistoryEntry {
+    pub proposal_id: String,
+    pub decision: Decision,
 }
 
 /// The self-limiting core.
@@ -51,6 +67,7 @@ pub struct TripTrappTrull {
     pub anchors: LockedAnchors,
     pub current_s: f64,
     pub threshold: f64,
+    pub history: Vec<HistoryEntry>,
 }
 
 impl Default for TripTrappTrull {
@@ -59,6 +76,7 @@ impl Default for TripTrappTrull {
             anchors: LockedAnchors::default(),
             current_s: 0.72,
             threshold: 0.72,
+            history: Vec::new(),
         }
     }
 }
@@ -67,28 +85,44 @@ impl TripTrappTrull {
     /// Evaluate a proposal. Only accepts if S holds or rises.
     pub fn evaluate(&self, proposal: &Proposal) -> Decision {
         if proposal.is_b2 {
-            return Decision::ParkB2;
+            return Decision::ParkB2 { impact: proposal.impact };
         }
 
         let new_s = self.current_s + proposal.delta_s;
 
         if new_s >= self.threshold {
-            Decision::Accept { new_s }
+            Decision::Accept {
+                new_s,
+                impact: proposal.impact,
+            }
         } else {
             Decision::Reject {
                 reason: format!(
                     "S would fall to {:.3} (threshold {:.3})",
                     new_s, self.threshold
                 ),
+                impact: proposal.impact,
             }
         }
     }
 
-    /// Apply an accepted decision (updates current_s).
-    pub fn apply(&mut self, decision: &Decision) {
-        if let Decision::Accept { new_s } = decision {
+    /// Apply a decision and record it in history.
+    pub fn apply(&mut self, proposal_id: &str, decision: &Decision) {
+        if let Decision::Accept { new_s, .. } = decision {
             self.current_s = *new_s;
         }
+        self.history.push(HistoryEntry {
+            proposal_id: proposal_id.to_string(),
+            decision: decision.clone(),
+        });
+    }
+
+    /// Return only accepted decisions of a given impact.
+    pub fn accepted_by_impact(&self, impact: Impact) -> Vec<&HistoryEntry> {
+        self.history
+            .iter()
+            .filter(|e| matches!(&e.decision, Decision::Accept { impact: i, .. } if *i == impact))
+            .collect()
     }
 }
 
@@ -104,6 +138,7 @@ mod tests {
             description: "neutral".into(),
             delta_s: 0.0,
             is_b2: false,
+            impact: Impact::Silver,
         };
         match core.evaluate(&p) {
             Decision::Accept { .. } => {},
@@ -119,6 +154,7 @@ mod tests {
             description: "drops s".into(),
             delta_s: -0.05,
             is_b2: false,
+            impact: Impact::Gold,
         };
         match core.evaluate(&p) {
             Decision::Reject { .. } => {},
@@ -134,10 +170,29 @@ mod tests {
             description: "unmeasured".into(),
             delta_s: 0.1,
             is_b2: true,
+            impact: Impact::Copper,
         };
         match core.evaluate(&p) {
-            Decision::ParkB2 => {},
+            Decision::ParkB2 { .. } => {},
             _ => panic!("should park B2"),
         }
+    }
+
+    #[test]
+    fn records_history_and_filters_by_impact() {
+        let mut core = TripTrappTrull::default();
+        let p = Proposal {
+            id: "gold-1".into(),
+            description: "anchor safe".into(),
+            delta_s: 0.01,
+            is_b2: false,
+            impact: Impact::Gold,
+        };
+        let d = core.evaluate(&p);
+        core.apply(&p.id, &d);
+
+        let gold = core.accepted_by_impact(Impact::Gold);
+        assert_eq!(gold.len(), 1);
+        assert_eq!(gold[0].proposal_id, "gold-1");
     }
 }
