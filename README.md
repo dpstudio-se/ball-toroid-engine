@@ -37,7 +37,27 @@ Generative concept aids based on locked parameters and `docs/Image_Generation_Sc
 ![Exploded technical view](docs/media/grok_1798508284901.jpg)
 *Exploded view of components according to Image_Generation_Schema.md.*
 
-See `docs/Image_Generation_Schema.md` for the locked visual style used for all concept images. Additional views available in `docs/media/`.
+### Full assembly – without gear stage
+![Full external overview (no gear)](docs/media/grok_1798508727730.jpg)
+*Toroidal track with 8 spheres and AMB bridge, no mechanical gear.*
+
+![Cutaway without gear](docs/media/grok_1798508730708.jpg)
+*Cutaway showing direct toroidal ball configuration and 0.5 mm gap.*
+
+![Side elevation without gear](docs/media/grok_1798508734157.jpg)
+*Side elevation of the toroidal assembly (contactless via AMB).*
+
+### Full assembly – with 21/13 gear stage and output shaft
+![Full external overview with gear](docs/media/grok_1798508851154.jpg)
+*Complete unit with 21/13 gear stage and splined output shaft.*
+
+![Cutaway full assembly with gear](docs/media/grok_1798508860654.jpg)
+*Cutaway of full assembly including planetary gear stage and central shaft.*
+
+![Side elevation with gear](docs/media/grok_1798508871134.jpg)
+*Side elevation of the complete unit with gear stage and protruding shaft.*
+
+See `docs/Image_Generation_Schema.md` for the locked visual style. Full list in `docs/Media_Description.md`.
 
 ## Overview
 
