@@ -17,6 +17,29 @@
 > This is an experimental open-hardware concept. High rotational speeds (≈93 m/s), vacuum systems, high contact stresses, and magnetic bearings present significant mechanical, thermal, and electrical hazards.  
 > Do not attempt to build or operate any physical prototype without appropriate engineering review, FEA validation, safety interlocks, and compliance with local regulations. The authors and contributors accept no liability for injury, damage, or loss arising from use of this design.
 
+## Why This Is Interesting
+
+- **Non-contact power transfer** via active magnetic bearings at high centrifugal loads.
+- **Self-organizing development loop** (Gen4 trip-trapp-trull) that rejects unmeasurable claims.
+- **Open hardware** with formal verification sensors (Lean 4 + Isabelle/HOL).
+- Locked geometry that can be independently calculated and later measured.
+
+## Concept Visualizations
+
+Generative concept aids based on locked parameters. They do not replace CAD or FEM.
+
+<!-- Image placeholders — replace with actual assets when uploaded -->
+![AMB close-up with field lines](https://via.placeholder.com/800x450?text=AMB+Close-up+0.5mm+Gap)
+*Active magnetic bearing holding a Si₃N₄ sphere with visible flux lines.*
+
+![Cross-section of Ball-Toroid](https://via.placeholder.com/800x450?text=Ball-Toroid+Cross-Section)
+*Eight spheres on R = 198 mm torus with AMB bridge.*
+
+![Exploded technical view](https://via.placeholder.com/800x450?text=Exploded+View)
+*Consistent engineering style according to Image_Generation_Schema.md.*
+
+See `docs/Image_Generation_Schema.md` for the locked visual style used for all concept images.
+
 ## Overview
 
 The Ball-Toroid engine uses eight 60 mm Si₃N₄ spheres circulating in a closed toroidal track (R = 198 mm) at 45° phasing. Expansion work is transferred through an AMB (non-contact) bridge into a central cold zone, then extracted via a 21/13 spur gear stage. A 0.50–0.55 bar vacuum mantle reduces windage.
@@ -90,6 +113,8 @@ docs/
 ├── Ball_Toroid_Prototype_Specification.md
 ├── blueprint.md
 ├── Media_Description.md
+├── Image_Generation_Schema.md         # Consistent visual style for concept images
+├── FEM_Hertz_Checklist.md
 firmware/                              # Cold-rig control (Arduino/ESP32 compatible)
 tools/
 └── verify_bench_csv.py                # Bench log verification (hysteresis, hard-trip, energy)
