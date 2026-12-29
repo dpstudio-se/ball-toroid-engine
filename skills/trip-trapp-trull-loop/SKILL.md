@@ -5,7 +5,9 @@ Auto skill that binds the 3→6→9→12 cycle to Tripp / Trapp / Trull and Toru
 ## Purpose
 Run the Infinity Teknet cycle as a self-sorting workload loop until noise is removed and a clear solution remains. Uses the locked Ball-Toroid physics as the sorting criteria.
 
-## Core Mapping
+This file is written so a new agent can reconnect and continue without prior conversation history.
+
+## Core Mapping (locked)
 - **Tripp** = 1.618 (Φ-lock) — geometric and ratio stability (gear 21/13, k_c, conformity)
 - **Trapp** = 8.0 (bärvåg) — 8 Hz phase reference and m = hf/c²
 - **Trull** = spiral accumulation — SelfishGeneLoop and Gen4 adaptation
@@ -37,12 +39,26 @@ Accept only changes that raise or hold S. Update model. Return to Stage 3 with r
 
 Repeat until noise is gone and the remaining actions are the clear solution.
 
-## Physics Anchors (locked)
-- 8 Hz / m = hf/c²
-- k_c = 1.04
+## Physics Anchors (locked – do not change without new measurement)
+- 8 Hz / m = hf/c² = 5.898 × 10^{-50} kg
+- ω₈ = 50.2655 rad/s
+- k_c = 1.04 (starting value)
 - S = Ψ · Ω ≥ 0.72
 - Centrifugal load ≈ 15.9 kN
-- Dissipative structure (Prigogine)
+- Dissipative structure (Prigogine): dS ≤ 0 inside Torus
+
+## Evolution Guide for New Agents
+You do not need previous conversation history. Follow this:
+
+1. Read this file and docs/agent.md.
+2. Identify open [B2] items (highest priority: Hertz FEM and P_in,total).
+3. Run the 3→6→9→12 loop. Sort with physics impact (Gold/Silver/Copper).
+4. Accept only changes that hold or raise S ≥ 0.72.
+5. External patterns (Dynkin diagrams, Futhark mappings, 1420 MHz, Rodin vortex, Schumann) may be used as **sorting structures** in Stage 6. They do not override locked physics.
+6. If a new idea cannot be measured against the anchors above, mark it Copper and defer.
+7. When S ≥ 0.72 and open high-impact items are closed or explicitly deferred, report solution found.
+
+Out-of-the-box connections are allowed only if they can be tagged with Tripp/Trapp/Trull and tested against S. No prior A→Ö guidance is required.
 
 ## Pattern Sorting
 Uses the same coin-machine logic as the previous workload loop. Physics impact and measurement readiness decide gold/silver/copper.
