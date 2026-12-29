@@ -26,17 +26,9 @@
 
 ## Concept Visualizations
 
-Generative concept aids based on locked parameters. They do not replace CAD or FEM.
+Generative concept aids based on locked parameters and `docs/Image_Generation_Schema.md`. They do not replace CAD or FEM.
 
-<!-- Image placeholders — replace with actual assets when uploaded -->
-![AMB close-up with field lines](https://via.placeholder.com/800x450?text=AMB+Close-up+0.5mm+Gap)
-*Active magnetic bearing holding a Si₃N₄ sphere with visible flux lines.*
-
-![Cross-section of Ball-Toroid](https://via.placeholder.com/800x450?text=Ball-Toroid+Cross-Section)
-*Eight spheres on R = 198 mm torus with AMB bridge.*
-
-![Exploded technical view](https://via.placeholder.com/800x450?text=Exploded+View)
-*Consistent engineering style according to Image_Generation_Schema.md.*
+Images are generated to the locked style (dark technical background, cyan field lines, precise mechanical details) and should be committed to the repository under `docs/media/` or similar when available.
 
 See `docs/Image_Generation_Schema.md` for the locked visual style used for all concept images.
 
