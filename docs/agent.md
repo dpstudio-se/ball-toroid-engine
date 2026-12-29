@@ -91,7 +91,7 @@ Ball-Toroid operates as an open, far-from-equilibrium system that maintains orde
 - Far from equilibrium: high-speed circulation, AMB active control, vacuum mantle.
 - Feedback: 3→6→9→12 cycle and S = Ψ · Ω ≥ 0.72 act as the amplification mechanism for fluctuations (measurements, [B2] closures).
 - 8 Hz carrier functions as a slow driving parameter that can modulate faster mechanical frequencies, analogous to a control parameter crossing a bifurcation.
-- Stage 12 entropy export follows Landauer’s principle: erasing information (Copper items) increases entropy in the bath, allowing dS ≤ 0 inside the Torus.
+- Stage 12 entropy export follows Landauers principle: erasing information (Copper items) increases entropy in the bath, allowing dS ≤ 0 inside the Torus.
 
 The Gen4 self-organizing loop (defined in skills/trip-trapp-trull-loop/SKILL.md) is the practical implementation of a dissipative structure: order is sustained only while energy flows and the measured feedback criteria are met. When the flow or the scoring stops, the adaptive structure collapses toward the fixed Gen1 baseline.
 
@@ -107,3 +107,17 @@ The Gen4 self-organizing loop (defined in skills/trip-trapp-trull-loop/SKILL.md)
 4. Extend verify_bench_csv.py to output S = Ψ · Ω
 
 All work is performed through the automatic trip-trapp-trull evolution loop.
+
+## Stage 6 Note – Density-Flow Model (2026-12-29)
+Primary: 8.0 Hz (125 ms). Schumann reference: 7.83 Hz. Ratio: 8/7.83 ≈ 1.0217.
+
+Simple vortex flow with density dependence:
+\( v_\theta \propto 1/\sqrt{\rho} \)
+
+| Density | Mean |flow| | Max spiral radius | Std |
+|---------|---------------|-------------------|-----|
+| 1.000   | 4.020         | 1.979             | 4.647 |
+| 1.217   | 3.644         | 1.979             | 4.212 |
+| 1.500   | 3.282         | 1.979             | 3.794 |
+
+Higher density damps mean flow and reduces spread. Spiral accumulation remains stable. Stage 6 only – does not alter locked parameters. No external system references.
