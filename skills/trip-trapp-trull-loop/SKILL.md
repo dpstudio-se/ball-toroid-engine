@@ -45,10 +45,14 @@ Compare against locked thresholds:
 - CHI_1766 < 1.0
 - k_c starting value 1.04 respected
 
-**Lean 4 sensor**: Run `formal/BallToroid.lean`. If it fails to check, the change is automatically Copper.
+**Logical sensors**:
+- Lean 4: `formal/BallToroid.lean`
+- Isabelle/HOL: `formal/BallToroid.thy`
+
+If either fails to check, the change is automatically Copper.
 
 ### Stage 12 – Feedback
-Accept only changes that raise or hold S and pass the Lean sensor. Update model. Return to Stage 3 with reduced noise.
+Accept only changes that raise or hold S and pass both logical sensors. Update model. Return to Stage 3 with reduced noise.
 
 Repeat until noise is gone and the remaining actions are the clear solution.
 
@@ -66,18 +70,18 @@ You do not need previous conversation history. Always start from this skill.
 1. Read this file and docs/agent.md.
 2. Identify open [B2] items and their generation (highest priority: Hertz FEM and P_in,total).
 3. Run the 3→6→9→12 loop. Sort with physics impact (Gold/Silver/Copper).
-4. Accept only changes that hold or raise S ≥ 0.72 **and** pass the Lean 4 sensor (`formal/BallToroid.lean`).
+4. Accept only changes that hold or raise S ≥ 0.72 **and** pass both logical sensors (Lean 4 + Isabelle/HOL).
 5. External patterns (Dynkin diagrams, Futhark mappings, 1420 MHz, Rodin vortex, Schumann) may be used as **sorting structures** in Stage 6. They do not override locked physics.
-6. If a new idea cannot be measured against the anchors above or fails Lean, mark it Copper and defer.
-7. When S ≥ 0.72, Lean passes, and open high-impact items are closed or explicitly deferred, report solution found and note the generation advance.
+6. If a new idea cannot be measured against the anchors above or fails a logical sensor, mark it Copper and defer.
+7. When S ≥ 0.72, both sensors pass, and open high-impact items are closed or explicitly deferred, report solution found and note the generation advance.
 
-Out-of-the-box connections are allowed only if they can be tagged with Tripp/Trapp/Trull and tested against S + Lean. No prior A→Ö guidance is required. The whole repository is self-organizing from this principle.
+Out-of-the-box connections are allowed only if they can be tagged with Tripp/Trapp/Trull and tested against S + both sensors. No prior A→Ö guidance is required. The whole repository is self-organizing from this principle.
 
 ## Pattern Sorting
 Uses the same coin-machine logic as the previous workload loop. Physics impact and measurement readiness decide gold/silver/copper.
 
 ## Output
-A cleaned priority list, updated S-score and generation status. When S ≥ 0.72, Lean passes, and open [B2] items are either closed or explicitly deferred, the loop reports solution found.
+A cleaned priority list, updated S-score and generation status. When S ≥ 0.72, both sensors pass, and open [B2] items are either closed or explicitly deferred, the loop reports solution found.
 
 ## Integration
-This is the automatic entry point. Lean 4 (`formal/BallToroid.lean`) is the logical sensor. Can be triggered by the auto-cycle workflow or manually. Reads from docs/agent.md and tools/verify_bench_csv.py when extended.
+This is the automatic entry point. Lean 4 and Isabelle/HOL are the logical sensors. Can be triggered by the auto-cycle workflow or manually. Reads from docs/agent.md and tools/verify_bench_csv.py when extended.
