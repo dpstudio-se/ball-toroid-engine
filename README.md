@@ -66,8 +66,9 @@ The Ball-Toroid is not intended to replace every existing power source. Its stro
 - **Placement flexibility**: Can sit centrally or near the wheel/axle with short shaft + magnetic coupling. Does not require full power through a long driveshaft.
 - **Hybrid ready**: Magnetic coupling allows selective engagement. Can be combined with small electric motors for regeneration and torque vectoring without redesigning the core.
 - **Infrastructure compatible**: Uses the same fuels, tanks, pumps, and service networks that already exist. No dependence on new charging networks or battery supply chains for the primary energy.
+- **Combustion-to-electric path**: The mechanical core (torus, AMB bridge, 21/13 gear, output shaft) is largely independent of how energy is introduced. Replacing the combustion expansion stage with an electric drive of the spheres (or electromagnetic actuation) does not require redesigning the power transfer chain. The same locked anchors and Gen4 loop apply to both versions.
 
-Even if pure electric systems eventually dominate in some segments, the Ball-Toroid offers a high-efficiency mechanical path that works with current fuels and can be deployed incrementally — from a single unit in a passenger car to multiple units in a heavy truck — without waiting for full electric infrastructure.
+Even if pure electric systems eventually dominate in some segments, the Ball-Toroid offers a high-efficiency mechanical path that works with current fuels and can be deployed incrementally — from a single unit in a passenger car to multiple units in a heavy truck — without waiting for full electric infrastructure. The same architecture can later be converted to pure electric drive with limited changes to the core.
 
 ## Model Variants
 
