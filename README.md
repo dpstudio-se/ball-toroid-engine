@@ -75,7 +75,11 @@ Generative concept aids based on locked parameters and `docs/Image_Generation_Sc
 ![Centered gear stage cutaway](docs/media/grok_1798511057745.jpg)
 *21/13 gear stage precision-centered on the toroidal axis with thermal map and AMB field lines.*
 
-*Additional generated concepts (∞-path, dual toroid, Halbach) can be committed to `docs/media/` under matching `grok_*.jpg` filenames. See `docs/Media_Description.md`.*
+![∞-path configuration](docs/media/grok_1798511457784.jpg)
+*∞ / lemniscate path with helical crossover and spheres circulating over/under.*
+
+![∞-path detail](docs/media/grok_1798511590382.jpg)
+*Additional ∞-path view showing central gear and magnetic field lines along the figure-8 track.*
 
 See `docs/Image_Generation_Schema.md` for the locked visual style. Full list in `docs/Media_Description.md`.
 
