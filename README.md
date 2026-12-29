@@ -9,7 +9,7 @@
 
 ---
 
-**[Overview](#overview) · [Applications & Bridge Role](#applications--bridge-role) · [Specifications](#key-specifications-v123) · [Variants](#model-variants) · [Visualizations](#concept-visualizations) · [Gen4 Loop](#gen4-self-organizing-loop) · [Documentation](#documentation-structure) · [AI Prompt](#remote-ai-prompt) · [Status](#maturity--verification-status)**
+**[Overview](#overview) · [Applications & Bridge Role](#applications--bridge-role) · [Specifications](#key-specifications-v123) · [Physics Tests](#physics-verification-tests) · [Variants](#model-variants) · [Visualizations](#concept-visualizations) · [Gen4 Loop](#gen4-self-organizing-loop) · [Documentation](#documentation-structure) · [AI Prompt](#remote-ai-prompt) · [Status](#maturity--verification-status)**
 
 ---
 
@@ -175,6 +175,14 @@ The Ball-Toroid engine uses eight 60 mm Si₃N₄ spheres circulating in a close
 
 Full physics, formulas, and verification criteria are in [`docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md`](docs/Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md) and [`docs/agent.md`](docs/agent.md).
 
+**Independent verification of the core kinematics and forces:** see [`docs/Physics_Verification_Tests.md`](docs/Physics_Verification_Tests.md).
+
+## Physics Verification Tests
+
+Five reproducible classical-mechanics calculations that confirm the published kinematic and force numbers are consistent with standard physics. They use only the locked geometric parameters and publicly available formulas.
+
+→ [Physics_Verification_Tests.md](docs/Physics_Verification_Tests.md)
+
 ## Gen4 Self-Organizing Loop
 
 All development is governed by the automatic trip-trapp-trull loop defined in `skills/trip-trapp-trull-loop/SKILL.md`.
@@ -208,6 +216,7 @@ docs/
 ├── agent.md                          # Locked formulas, CHI_1766, thresholds
 ├── Ball_Toroid_Full_Physics_Spec_v1.2.3-OHW.md
 ├── Ball_Toroid_Physics_Summary.md
+├── Physics_Verification_Tests.md       # Five independent classical-mechanics checks
 ├── Ball_Toroid_Prototype_Specification.md
 ├── blueprint.md
 ├── BT-Core.md                        # Self-organizing status core
@@ -297,6 +306,8 @@ This project is released under a multi-license open-hardware model:
 - **Documentation & media**: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 
 See the individual files for exact license headers. When redistributing or modifying, preserve all license notices and provide attribution.
+
+The design is intended to remain free and open. Modifications must be shared under the same terms so that the community retains access to both the original and improved versions.
 
 ## Contributing
 
