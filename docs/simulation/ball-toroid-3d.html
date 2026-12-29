@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ball-Toroid Engine — 3D Interactive Simulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #06090e; color: #e2e8f0; overflow: hidden; margin: 0; user-select: none; }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+        canvas { display: block; width: 100%; height: 100%; }
+        input[type="range"] { -webkit-appearance: none; appearance: none; background: rgba(30, 41, 59, 0.9); height: 6px; border-radius: 999px; outline: none; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #22d3ee; cursor: pointer; box-shadow: 0 0 10px rgba(34, 211, 238, 0.7); }
+        .glass-panel { background: rgba(10, 15, 25, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(56, 189, 248, 0.18); }
+        .glow-cyan { box-shadow: 0 0 20px rgba(34, 211, 238, 0.15); }
+    </style>
+</head>
+<body class="h-screen w-screen relative overflow-hidden">
+
+    <div id="canvas-container" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+    <header class="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pointer-events-none z-10">
+        <div class="glass-panel rounded-xl px-4 py-2.5 pointer-events-auto">
+            <div class="flex items-center gap-2.5">
+                <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]"></div>
+                <h1 class="text-base sm:text-lg font-bold tracking-wide text-white">BALL-TOROID ENGINE</h1>
+            </div>
+            <p class="text-[11px] sm:text-xs text-cyan-400/90 font-mono-tech mt-0.5">
+                Si₃N₄ SPHERES · R=198 mm · 21/13 GEAR · 8 Hz
+            </p>
+        </div>
+
+        <div class="glass-panel rounded-xl p-1.5 flex flex-wrap gap-1 pointer-events-auto">
+            <button data-mode="standard" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">Standard Toroid</button>
+            <button data-mode="dual" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white border border-transparent">Dual-Stacked</button>
+            <button data-mode="infinity" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white border border-transparent">Infinity (∞)</button>
+        </div>
+    </header>
+
+    <aside class="hidden sm:flex flex-col gap-2.5 absolute left-4 top-24 w-64 glass-panel rounded-xl p-4 pointer-events-auto z-10 glow-cyan">
+        <div class="text-[11px] font-mono-tech text-slate-400 uppercase tracking-widest border-b border-slate-700/60 pb-1.5">Live Telemetry (Locked Anchors)</div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+            <div><div class="text-slate-400 text-[10px]">TRACK SPEED</div><div id="tel-rpm" class="font-mono-tech text-base font-bold text-white">4500 <span class="text-[10px] text-slate-400 font-normal">RPM</span></div></div>
+            <div><div class="text-slate-400 text-[10px]">GEAR RATIO</div><div class="font-mono-tech text-base font-bold text-cyan-300">21:13</div></div>
+            <div><div class="text-slate-400 text-[10px]">OUTPUT TORQUE</div><div id="tel-torque" class="font-mono-tech text-sm font-bold text-emerald-400">343 <span class="text-[10px] text-slate-400 font-normal">N·m</span></div></div>
+            <div><div class="text-slate-400 text-[10px]">TARGET POWER</div><div id="tel-power" class="font-mono-tech text-sm font-bold text-amber-400">100 <span class="text-[10px] text-slate-400 font-normal">kW</span></div></div>
+            <div><div class="text-slate-400 text-[10px]">CENTRIFUGAL</div><div id="tel-fc" class="font-mono-tech text-sm font-bold text-purple-400">15.9 <span class="text-[10px] text-slate-400 font-normal">kN</span></div></div>
+            <div><div class="text-slate-400 text-[10px]">TANG. SPEED</div><div id="tel-vel" class="font-mono-tech text-sm font-bold text-sky-300">93.3 <span class="text-[10px] text-slate-400 font-normal">m/s</span></div></div>
+            <div class="col-span-2"><div class="text-slate-400 text-[10px]">POWER CHAIN</div><div class="font-mono-tech text-[10px] font-bold text-amber-300">104 → 102.5 → 100 kW</div></div>
+        </div>
+        <div class="text-[10px] text-slate-400 leading-relaxed pt-1 border-t border-slate-700/60">
+            <span class="text-slate-300 font-semibold">Locked:</span> 8× Ø60 mm Si₃N₄ · R=198 mm · 45° · AMB 0.5 mm
+        </div>
+    </aside>
+
+    <footer class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex justify-center pointer-events-none z-10">
+        <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-center gap-4 sm:gap-6 pointer-events-auto max-w-4xl w-full">
+            <button id="btn-play" class="px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-all flex items-center gap-1.5 shadow-lg shadow-cyan-500/20">
+                <span id="play-icon">❚❚</span><span id="play-text">PAUSE</span>
+            </button>
+            <div class="flex flex-col w-36 sm:w-44">
+                <div class="flex justify-between text-[10px] font-mono-tech text-slate-300 mb-1"><span>RPM</span><span id="lbl-rpm" class="text-cyan-300">4500</span></div>
+                <input id="slider-rpm" type="range" min="0" max="4500" step="50" value="4500">
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="toggle-flux" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-cyan-400/50 bg-cyan-500/20 text-cyan-300">Flux Lines</button>
+                <button id="toggle-housing" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-600 bg-slate-800/70 text-slate-300">Cutaway</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let scene, camera, renderer;
+        let engineGroup, housingGroup, fluxGroup, gearsGroup;
+        let spheres = [];
+        let gearMeshes = [];
+
+        let state = {
+            mode: 'standard',
+            running: true,
+            rpm: 4500,
+            showFlux: true,
+            cutaway: true,
+            simTime: 0
+        };
+
+        let isDragging = false;
+        let prevMouse = { x: 0, y: 0 };
+        let spherical = { radius: 13.5, theta: 0.65, phi: 1.05 };
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x06090e);
+
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+            updateCamera();
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            const ambient = new THREE.AmbientLight(0x404060, 0.6);
+            scene.add(ambient);
+            const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+            dir.position.set(5, 10, 5);
+            scene.add(dir);
+
+            engineGroup = new THREE.Group();
+            housingGroup = new THREE.Group();
+            fluxGroup = new THREE.Group();
+            gearsGroup = new THREE.Group();
+            engineGroup.add(housingGroup, fluxGroup, gearsGroup);
+            scene.add(engineGroup);
+
+            buildEngine('standard');
+            animate();
+
+            window.addEventListener('resize', onResize);
+            renderer.domElement.addEventListener('mousedown', onMouseDown);
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('mouseup', onMouseUp);
+            renderer.domElement.addEventListener('wheel', onWheel);
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.mode-btn').forEach(b => {
+                        b.classList.remove('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-400/40');
+                        b.classList.add('text-slate-400', 'border-transparent');
+                    });
+                    btn.classList.add('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-400/40');
+                    btn.classList.remove('text-slate-400', 'border-transparent');
+                    buildEngine(btn.dataset.mode);
+                });
+            });
+
+            document.getElementById('btn-play').addEventListener('click', () => {
+                state.running = !state.running;
+                document.getElementById('play-icon').textContent = state.running ? '❚❚' : '▶';
+                document.getElementById('play-text').textContent = state.running ? 'PAUSE' : 'PLAY';
+            });
+
+            document.getElementById('slider-rpm').addEventListener('input', (e) => {
+                state.rpm = parseInt(e.target.value);
+                document.getElementById('lbl-rpm').textContent = state.rpm;
+                document.getElementById('tel-rpm').innerHTML = state.rpm + ' <span class="text-[10px] text-slate-400 font-normal">RPM</span>';
+            });
+
+            document.getElementById('toggle-flux').addEventListener('click', () => {
+                state.showFlux = !state.showFlux;
+                fluxGroup.visible = state.showFlux;
+            });
+
+            document.getElementById('toggle-housing').addEventListener('click', () => {
+                state.cutaway = !state.cutaway;
+                buildEngine(state.mode);
+            });
+        }
+
+        function updateCamera() {
+            camera.position.x = spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta);
+            camera.position.y = spherical.radius * Math.cos(spherical.phi);
+            camera.position.z = spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
+            camera.lookAt(0, 0, 0);
+        }
+
+        function onMouseDown(e) { isDragging = true; prevMouse.x = e.clientX; prevMouse.y = e.clientY; }
+        function onMouseMove(e) {
+            if (!isDragging) return;
+            spherical.theta -= (e.clientX - prevMouse.x) * 0.005;
+            spherical.phi = Math.max(0.1, Math.min(Math.PI - 0.1, spherical.phi - (e.clientY - prevMouse.y) * 0.005));
+            prevMouse.x = e.clientX; prevMouse.y = e.clientY;
+            updateCamera();
+        }
+        function onMouseUp() { isDragging = false; }
+        function onWheel(e) {
+            spherical.radius = Math.max(5, Math.min(30, spherical.radius + e.deltaY * 0.01));
+            updateCamera();
+        }
+
+        function onResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function buildEngine(mode) {
+            state.mode = mode;
+            spheres = [];
+            housingGroup.clear();
+            fluxGroup.clear();
+            gearsGroup.clear();
+
+            const housingMat = new THREE.MeshStandardMaterial({
+                color: 0x475569, metalness: 0.8, roughness: 0.35,
+                transparent: true, opacity: state.cutaway ? 0.32 : 0.85, side: THREE.DoubleSide
+            });
+            const fluxMat = new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.65 });
+            const sphereGeom = new THREE.SphereGeometry(0.3, 32, 32);
+
+            if (mode === 'standard') {
+                const R = 2.6;
+                const tube = new THREE.Mesh(new THREE.TorusGeometry(R, 0.45, 20, 64, state.cutaway ? Math.PI * 1.4 : Math.PI * 2), housingMat);
+                tube.rotation.x = Math.PI / 2;
+                housingGroup.add(tube);
+
+                for (let i = 0; i < 8; i++) {
+                    const mat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.3, roughness: 0.4 });
+                    const mesh = new THREE.Mesh(sphereGeom, mat);
+                    engineGroup.add(mesh);
+                    spheres.push({ mesh, phase: (i / 8) * Math.PI * 2, track: 0 });
+                }
+
+                for (let r = 2.1; r <= 3.1; r += 0.25) {
+                    const pts = [];
+                    for (let a = 0; a <= 64; a++) {
+                        const th = (a / 64) * Math.PI * 2;
+                        pts.push(new THREE.Vector3(Math.cos(th) * r, 0, Math.sin(th) * r));
+                    }
+                    fluxGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), fluxMat));
+                }
+            }
+
+            // Simple central shaft for visual reference
+            const shaft = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.15, 0.15, 2.5, 24),
+                new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.9, roughness: 0.2 })
+            );
+            gearsGroup.add(shaft);
+
+            fluxGroup.visible = state.showFlux;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (state.running) {
+                state.simTime += state.rpm / 4500 * 0.016;
+                spheres.forEach(s => {
+                    const angle = s.phase + state.simTime * 2;
+                    const R = 2.6;
+                    s.mesh.position.set(Math.cos(angle) * R, 0, Math.sin(angle) * R);
+                });
+            }
+            renderer.render(scene, camera);
+        }
+
+        init();
+    </script>
+</body>
+</html>
