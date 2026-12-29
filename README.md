@@ -24,9 +24,22 @@
 - **Open hardware** with formal verification sensors (Lean 4 + Isabelle/HOL).
 - Locked geometry that can be independently calculated and later measured.
 
+## Model Variants
+
+The repository explores several topological variants. They are kept **separate** so that each can be evaluated independently inside the Gen4 loop. Transferable components (geometry, materials, AMB gap, 21/13 gear, vacuum mantle) may be borrowed between models when the physics is compatible.
+
+| Model | Description | Transferable from baseline | Unique risk |
+|-------|-------------|----------------------------|-------------|
+| **Baseline (circular toroid)** | 8 × Ø60 mm Si₃N₄ on R = 198 mm, AMB 0.40–0.60 mm, 21/13 gear | — | Hertz contact, AMB dynamics |
+| **∞ / Lemniscate path** | Figure-8 path with helical crossover | Geometry, materials, AMB gap, gear, vacuum | Crossover losses, timing |
+| **Dual / Hybrid toroid** | Two parallel tracks with magnetic coupling | Geometry, materials, AMB, gear, vacuum | Coupling efficiency, differential load |
+| **Halbach field concentration** | Permanent-magnet Halbach array for local field boost | Geometry, materials, gap, gear, vacuum | No active control, thermal stability |
+
+**Shared locked anchors** (may be reused across models): R = 198 mm, 8 × Ø60 mm Si₃N₄, AMB gap 0.40–0.60 mm, 21/13 gear ratio, vacuum mantle 0.50–0.55 bar.
+
 ## Concept Visualizations
 
-Generative concept aids based on locked parameters and `docs/Image_Generation_Schema.md`. They do not replace CAD or FEM. Recent additions explore variant topologies (standard toroid, ∞-path, dual/hybrid toroid, Halbach field concentration) while preserving the locked anchors (R = 198 mm, 8 × Ø60 mm Si₃N₄, AMB gap 0.40–0.60 mm, 21/13 gear).
+Generative concept aids based on locked parameters and `docs/Image_Generation_Schema.md`. They do not replace CAD or FEM. Recent additions explore variant topologies while preserving the locked anchors.
 
 ### Core geometry and physics overlays
 ![AMB close-up with field lines](docs/media/grok_1798508288478.jpg)
@@ -59,12 +72,10 @@ Generative concept aids based on locked parameters and `docs/Image_Generation_Sc
 *Side elevation of the complete unit with gear stage and protruding shaft.*
 
 ### Variant concepts (exploratory)
-The following images explore alternative topologies while keeping the locked geometric and material anchors. These are not the baseline design; they are used to test density-flow and magnetic-coupling ideas inside the Gen4 loop.
-
 ![Centered gear stage cutaway](docs/media/grok_1798511057745.jpg)
 *21/13 gear stage precision-centered on the toroidal axis with thermal map and AMB field lines.*
 
-*Additional generated concepts (standard circular toroid, ∞ / lemniscate path with helical crossover, dual parallel toroid with magnetic coupling, Halbach array field concentration) are stored in the conversation history and can be committed to `docs/media/` under matching `grok_*.jpg` filenames. See `docs/Media_Description.md` for the full catalog once uploaded.*
+*Additional generated concepts (∞-path, dual toroid, Halbach) can be committed to `docs/media/` under matching `grok_*.jpg` filenames. See `docs/Media_Description.md`.*
 
 See `docs/Image_Generation_Schema.md` for the locked visual style. Full list in `docs/Media_Description.md`.
 
