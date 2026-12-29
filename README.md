@@ -7,6 +7,12 @@
 
 **Open-hardware toroidal engine with spherical silicon-nitride pistons, active magnetic bearing (AMB) bridge, 21/13 planetary gear stage, and vacuum mantle.**
 
+---
+
+**[Overview](#overview) · [Specifications](#key-specifications-v123) · [Variants](#model-variants) · [Visualizations](#concept-visualizations) · [Gen4 Loop](#gen4-self-organizing-loop) · [Documentation](#documentation-structure) · [AI Prompt](#remote-ai-prompt) · [Status](#maturity--verification-status)**
+
+---
+
 **Revision:** v1.2.3-OHW  
 **Status:** Concept + cold-rig control logic. No load-tested hardware exists. All performance numbers are model-based until bench data is available.
 
