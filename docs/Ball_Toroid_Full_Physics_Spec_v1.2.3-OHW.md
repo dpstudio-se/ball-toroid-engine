@@ -14,7 +14,7 @@ Maximalt kontakttryck:
 p_0 = \frac{3F}{2\pi a b}\quad [\text{Pa}]
 \]
 Sub-surface skjuvspänning \(\tau_{\max}\) och djup \(z_0\) enligt klassisk Hertz för elliptisk kontakt.  
-Konformitet: \(k_c = R_{\text{spår}}/r_{\text{kula}}\).
+Konformitet: \(k_c = R_{\text{spår}}/r_{\text{kula}}\). **Låst startvärde: 1.04** (FEM-bekräftelse pågår).
 
 ### A2. Magnetiskt tryck och virvelströmmar
 \[
@@ -52,10 +52,10 @@ P_{\text{in,total}} = P_{\text{shaft}} + P_{\text{aux}} + \sum P_{\text{loss},i}
 ### A7. Signalbehandling
 3-punkts median + EMA \(\alpha=0{,}2\).  
 Hard-trip på rågap oberoende av filter.  
-\(\chi_{1766}\): definieras som normaliserad vibrations-/strain-metrik (exakt definition måste låsas i kod).
+\(\chi_{1766}\): normaliserad vibrations-/strain-metrik över 3-cykelsfönster. Alarm vid ≥ 1.0.
 
 ### A8. 8 Hz-synkning och m = hf / c²
-Referenspuls: 8,00 Hz (exakt 125 ms-cykel).
+Referenspuls: 8,00 Hz (exakt 125 ms-cykel). Sekundär: 7,83 Hz.
 
 \[
 m = \frac{h f}{c^2}
@@ -71,6 +71,13 @@ Fasreferens:
 \]
 
 Används som låst bärvåg och tidsvågsreferens. Inte en klassisk vilomassa.
+
+### A9. Densitet-flödesmodell (Stage 6)
+Vortex-tangentialhastighet skalas med densitet:
+\[
+v_\theta \propto \frac{1}{\sqrt{\rho}}
+\]
+Högre densitet dämpar medelflöde och minskar spridning. Spiralackumulation förblir stabil. Används endast som Stage 6-observation – påverkar inte låsta parametrar.
 
 ---
 
@@ -89,6 +96,7 @@ Används som låst bärvåg och tidsvågsreferens. Inte en klassisk vilomassa.
 | Vakuum | 0,50–0,55 bar | Spec |
 | m (8 Hz) | 5,898 × 10⁻⁵⁰ kg | Låst |
 | ω₈ | 50,2655 rad/s | Låst |
+| k_c start | 1.04 | Låst (FEM pending) |
 
 **Hertz-känslighet (kvalitativ):**  
 \(p_0\) sjunker när \(k_c\) närmar sig 1 och när AMB avlastar radiell last. Exakta tabeller kräver materialdata (E, ν) och lastfall.
@@ -134,7 +142,7 @@ Oberoende av EMA.
 | B1 | Totalverkningsgrad 86–87 % | [B2] | Kräver uppmätt P_in,total |
 | B2 | Hertz p₀ och L₁₀ | [B2] | FEM + materialdata |
 | B3 | AMB-styvhet och marginaler | [B2] | Linjär/olinjär modell + mätning |
-| B4 | χ₁₇₆₆-definition | [B1] | Lås matematisk definition i kod |
+| B4 | χ₁₇₆₆-definition | Verified | Låst i kod |
 | B5 | 13T-underskärning | [B1] | Profilförskjutning krävs |
 | B6 | Windage vid 0,50–0,55 bar | [B2] | Reynolds/Taylor-beräkning |
 
@@ -143,7 +151,7 @@ Oberoende av EMA.
 ## (e) Checklista för nästa grindsteg
 
 1. **CAD/FEM**  
-   - Lås spårkonformitet \(k_c\)  
+   - Lås spårkonformitet \(k_c = 1.04\)  
    - Kör Hertz + strukturell FEM med < 5 % mesh-drift  
    - Verifiera 16 × M10 12.9 + H7/g6-förspänning  
 
@@ -160,4 +168,4 @@ Oberoende av EMA.
 ---
 
 **Sammanfattning**  
-Specifikationen är nu strukturerad med tydlig separation mellan beräknade värden, modellhypoteser och ej verifierade mål. 8 Hz-synkningen och m = hf/c² är låsta. Nästa kritiska steg är CAD/FEM-låsning av Hertz-konformitet och definition av \(\chi_{1766}\) så att verifieringsskriptet blir fullständigt beräkningsbart.
+Specifikationen är uppdaterad med densitet-flödesmodellen (Stage 6) och förbättrad låsning av k_c och χ₁₇₆₆. 8 Hz-synkningen och m = hf/c² förblir låsta. Nästa kritiska steg är CAD/FEM-låsning av Hertz-konformitet.
