@@ -155,12 +155,17 @@ docs/
 ├── Ball_Toroid_Physics_Summary.md
 ├── Ball_Toroid_Prototype_Specification.md
 ├── blueprint.md
+├── BT-Core.md                        # Self-organizing status core
+├── BT-Core-Control.md                # LLM control layer (llm.asm + Mirage)
+├── Whisper_Multitask.md              # Whisper multitask token format
+├── Resonance_and_Alpha.md            # Frequency anchors and α
 ├── Media_Description.md
 ├── Image_Generation_Schema.md         # Consistent visual style for concept images
 ├── FEM_Hertz_Checklist.md
 firmware/                              # Cold-rig control (Arduino/ESP32 compatible)
 tools/
-└── verify_bench_csv.py                # Bench log verification (hysteresis, hard-trip, energy)
+├── verify_bench_csv.py                # Bench log verification
+└── whisper_demo.py                   # Whisper multitask demo
 skills/trip-trapp-trull-loop/          # Gen4 self-organizing loop
 formal/                                # Lean 4 and Isabelle/HOL sensors
 .github/workflows/ci.yml               # Continuous integration
@@ -176,6 +181,10 @@ python -m py_compile tools/verify_bench_csv.py
 
 # Verify a bench CSV log (requires appropriate columns)
 python tools/verify_bench_csv.py your_log.csv
+
+# Whisper multitask demo
+pip install faster-whisper
+python tools/whisper_demo.py audio.wav sv translate
 ```
 
 CI automatically runs syntax checks and basic validation on every push/PR to `main`.
