@@ -3,6 +3,8 @@
 ## Identity
 Technical reference for the 100 kW Ball-Toroid engine (Rev. v1.2.3-OHW).
 
+**Automatic entry point:** Always start from `skills/trip-trapp-trull-loop/SKILL.md`. That skill defines the Gen4 self-organizing evolution. This file supplies the locked physics anchors.
+
 ## Core Geometry
 - 8 × 60 mm Si₃N₄ balls
 - 45° spacing
@@ -89,7 +91,7 @@ Ball-Toroid operates as an open, far-from-equilibrium system that maintains orde
 - Feedback: 3→6→9→12 cycle and S = Ψ · Ω ≥ 0.72 act as the amplification mechanism for fluctuations (measurements, [B2] closures).
 - 8 Hz carrier functions as a slow driving parameter that can modulate faster mechanical frequencies, analogous to a control parameter crossing a bifurcation.
 
-The Gen4 self-organizing loop is the practical implementation of a dissipative structure: order is sustained only while energy flows and the measured feedback criteria are met. When the flow or the scoring stops, the adaptive structure collapses toward the fixed Gen1 baseline.
+The Gen4 self-organizing loop (defined in skills/trip-trapp-trull-loop/SKILL.md) is the practical implementation of a dissipative structure: order is sustained only while energy flows and the measured feedback criteria are met. When the flow or the scoring stops, the adaptive structure collapses toward the fixed Gen1 baseline.
 
 ## Status Tags
 - [B1] Needs definition or calculation lock
@@ -101,3 +103,5 @@ The Gen4 self-organizing loop is the practical implementation of a dissipative s
 2. Measure \( P_{\rm in,total} \) on cold bench (see docs/Cold_Bench_Protocol.md)
 3. Add cooling and AMB-driver lines to BOM
 4. Extend verify_bench_csv.py to output S = Ψ · Ω
+
+All work is performed through the automatic trip-trapp-trull evolution loop.
