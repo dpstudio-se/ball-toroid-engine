@@ -28,16 +28,16 @@
 
 Generative concept aids based on locked parameters and `docs/Image_Generation_Schema.md`. They do not replace CAD or FEM.
 
-![AMB close-up with field lines](docs/media/amb-closeup.jpg)
+![AMB close-up with field lines](docs/media/grok_1798508288478.jpg)
 *Active magnetic bearing holding a Si₃N₄ sphere with visible flux lines (0.5 mm gap).*
 
-![Cross-section of Ball-Toroid](docs/media/cross-section.jpg)
+![Cross-section of Ball-Toroid](docs/media/grok_1798508286724.jpg)
 *Eight spheres on R = 198 mm torus with AMB bridge.*
 
-![Exploded technical view](docs/media/exploded.jpg)
+![Exploded technical view](docs/media/grok_1798508284901.jpg)
 *Exploded view of components according to Image_Generation_Schema.md.*
 
-See `docs/Image_Generation_Schema.md` for the locked visual style used for all concept images. Images should be placed in `docs/media/`.
+See `docs/Image_Generation_Schema.md` for the locked visual style used for all concept images. Additional views available in `docs/media/`.
 
 ## Overview
 
