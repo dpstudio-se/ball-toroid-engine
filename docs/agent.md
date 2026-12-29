@@ -63,7 +63,8 @@ Alarm when \( \chi_{1766} \ge 1.0 \). Implemented in verify_bench_csv.py and fir
 S = Ψ · Ω ≥ 0.72 (Ψ ≥ 0.80, Ω ≥ 0.90). Previous 0.90 reference is retired.
 
 ### 8 Hz Synchronization & m = hf / c² (locked)
-Reference pulse: 8.00 Hz (exactly 125 ms cycle). Schumann-adjacent reference 7.83 Hz also noted.
+**Primary reference**: 8.00 Hz (exactly 125 ms cycle).  
+**Secondary reference**: 7.83 Hz (Schumann-adjacent, Ω7834-linked). 7834/1000 = 7.834 Hz.
 
 \[
 m = \frac{h f}{c^2}
@@ -73,7 +74,7 @@ m = \frac{h f}{c^2}
 - \( c = 2.99792458 \times 10^{8} \) m/s
 - For f = 8.00 Hz: \( m_8 = 5.898 \times 10^{-50} \) kg
 - For f = 7.83 Hz: \( m_{7.83} = 5.773 \times 10^{-50} \) kg
-- Angular frequency: \( \omega_8 = 50.2655 \) rad/s
+- Angular frequency: \( \omega_8 = 50.2655 \) rad/s, \( \omega_{7.83} = 49.1973 \) rad/s
 
 Time-wave phase reference for light or control signals:
 \[
@@ -81,7 +82,7 @@ Time-wave phase reference for light or control signals:
 \]
 or discrete over n cycles: \( \phi_n = 2\pi n / 8 \).
 
-This binds the analog 8 Hz carrier to the energy-density scaling of light via the m = hf/c² term. Used as phase lock in Torus feedback and optional non-linear time modulation. Not a classical rest mass.
+This binds the analog 8 Hz carrier to the energy-density scaling of light via the m = hf/c² term. Used as phase lock in Torus feedback and optional non-linear time modulation. Not a classical rest mass. 7.83 Hz may be used as secondary phase reference.
 
 ### Dissipative Structures (Prigogine framework)
 Ball-Toroid operates as an open, far-from-equilibrium system that maintains ordered structure (geometry, phasing, gap control, CHI_1766) by continuous energy flow and entropy export.
@@ -90,13 +91,14 @@ Ball-Toroid operates as an open, far-from-equilibrium system that maintains orde
 - Far from equilibrium: high-speed circulation, AMB active control, vacuum mantle.
 - Feedback: 3→6→9→12 cycle and S = Ψ · Ω ≥ 0.72 act as the amplification mechanism for fluctuations (measurements, [B2] closures).
 - 8 Hz carrier functions as a slow driving parameter that can modulate faster mechanical frequencies, analogous to a control parameter crossing a bifurcation.
+- Stage 12 entropy export follows Landauer’s principle: erasing information (Copper items) increases entropy in the bath, allowing dS ≤ 0 inside the Torus.
 
 The Gen4 self-organizing loop (defined in skills/trip-trapp-trull-loop/SKILL.md) is the practical implementation of a dissipative structure: order is sustained only while energy flows and the measured feedback criteria are met. When the flow or the scoring stops, the adaptive structure collapses toward the fixed Gen1 baseline.
 
 ## Status Tags
 - [B1] Needs definition or calculation lock
 - [B2] Model hypothesis pending verification
-- Verified: geometry, gear ratio, basic kinematics, CHI_1766 definition, S threshold, 8 Hz / m=hf/c² lock, k_c starting value 1.04
+- Verified: geometry, gear ratio, basic kinematics, CHI_1766 definition, S threshold, 8 Hz / m=hf/c² lock, 7.83 Hz secondary reference, k_c starting value 1.04
 
 ## Next Steps
 1. Run Hertz FEM with locked k_c = 1.04 (see docs/FEM_Hertz_Checklist.md)
