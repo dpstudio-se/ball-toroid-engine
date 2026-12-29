@@ -17,6 +17,20 @@
 > This is an experimental open-hardware concept. High rotational speeds (≈93 m/s), vacuum systems, high contact stresses, and magnetic bearings present significant mechanical, thermal, and electrical hazards.  
 > Do not attempt to build or operate any physical prototype without appropriate engineering review, FEA validation, safety interlocks, and compliance with local regulations. The authors and contributors accept no liability for injury, damage, or loss arising from use of this design.
 
+## Remote AI Prompt
+
+When working with this repository, any AI must follow the project governance:
+
+1. Read `docs/BT-Core.md` and `docs/agent.md` first.
+2. Respect all locked anchors (R = 198 mm, 8 × Ø60 mm Si₃N₄, 8.00 Hz, AMB gap 0.40–0.60 mm, 21/13 gear).
+3. Only propose changes that hold or raise S ≥ 0.72.
+4. Mark unmeasured claims as [B2]. Do not invent test data.
+5. Prefer borrowing transferable components between model variants instead of creating incompatible forks.
+6. Update `docs/BT-Core.md` when status changes.
+7. If S would fall below 0.72, reject the change and stay at the locked baseline.
+
+This prompt is the remote control interface for the project.
+
 ## Why This Is Interesting
 
 - **Non-contact power transfer** via active magnetic bearings at high centrifugal loads.
