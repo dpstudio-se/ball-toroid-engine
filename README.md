@@ -9,7 +9,7 @@
 
 ---
 
-**[Overview](#overview) · [Specifications](#key-specifications-v123) · [Variants](#model-variants) · [Visualizations](#concept-visualizations) · [Gen4 Loop](#gen4-self-organizing-loop) · [Documentation](#documentation-structure) · [AI Prompt](#remote-ai-prompt) · [Status](#maturity--verification-status)**
+**[Overview](#overview) · [Applications & Bridge Role](#applications--bridge-role) · [Specifications](#key-specifications-v123) · [Variants](#model-variants) · [Visualizations](#concept-visualizations) · [Gen4 Loop](#gen4-self-organizing-loop) · [Documentation](#documentation-structure) · [AI Prompt](#remote-ai-prompt) · [Status](#maturity--verification-status)**
 
 ---
 
@@ -43,6 +43,31 @@ This prompt is the remote control interface for the project.
 - **Self-organizing development loop** (Gen4 trip-trapp-trull) that rejects unmeasurable claims.
 - **Open hardware** with formal verification sensors (Lean 4 + Isabelle/HOL).
 - Locked geometry that can be independently calculated and later measured.
+
+## Applications & Bridge Role
+
+The Ball-Toroid is not intended to replace every existing power source. Its strongest position is as a **bridge** between fossil fuels and electric systems, using infrastructure that already exists.
+
+### Where it is most useful
+
+| Application | Why it fits | Existing infrastructure |
+|-------------|-------------|--------------------------|
+| **Range extender / series hybrid** | High mechanical efficiency, compact, can run on diesel, gasoline, gas, or hydrogen | Fuel stations, tank systems, existing vehicles |
+| **Near-wheel / axle-mounted diesel** | Short driveline, magnetic coupling option, modular power | Existing axles, wheels, chassis |
+| **Light to medium vehicles** (Golf-class to light truck) | 50–150 kW scalable, lower weight than conventional diesel | Current vehicle platforms |
+| **Heavy vehicles** (truck, bus, construction) | Multiple units, distributed power, diesel fuel | Existing diesel logistics and service |
+| **Stationary / genset** | Can replace or complement generators with higher mechanical efficiency | Fuel supply chains already in place |
+| **Transition vehicle** | Runs on today’s fuels while providing electric-like functions (regeneration via magnetic coupling or hybrid) | No new fuel infrastructure required |
+
+### Bridge characteristics
+
+- **Fuel flexible**: Designed around combustion expansion. Can use diesel, gasoline, natural gas, or hydrogen without requiring a full electric conversion of the vehicle or site.
+- **Mechanical efficiency**: Internal chain ≈96 % (model). Total system efficiency approaches conventional engines when gearbox losses are included, with potential for shorter driveline.
+- **Placement flexibility**: Can sit centrally or near the wheel/axle with short shaft + magnetic coupling. Does not require full power through a long driveshaft.
+- **Hybrid ready**: Magnetic coupling allows selective engagement. Can be combined with small electric motors for regeneration and torque vectoring without redesigning the core.
+- **Infrastructure compatible**: Uses the same fuels, tanks, pumps, and service networks that already exist. No dependence on new charging networks or battery supply chains for the primary energy.
+
+Even if pure electric systems eventually dominate in some segments, the Ball-Toroid offers a high-efficiency mechanical path that works with current fuels and can be deployed incrementally — from a single unit in a passenger car to multiple units in a heavy truck — without waiting for full electric infrastructure.
 
 ## Model Variants
 
